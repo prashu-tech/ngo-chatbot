@@ -1,0 +1,58 @@
+version: '3.1'
+intents:
+  - utter_about_vsm
+  - utter_fee_structure
+  - utter_programs
+  - utter_mentorship
+  - utter_test_image
+slots:
+  user_role:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+  user_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+  student_district:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+responses:
+  utter_about_vsm:
+    - text: |-
+        **About VSM Thane (Updated):**
+
+        Founded in 2008, VSM Thane has helped over 1000+ students from Maharashtra pursue higher education.
+
+        Our unique mentor-student model has a 95% success rate!
+      image: https://vsmthane.org/images/about-vsm-new.jpg
+  utter_fee_structure:
+    - text: |-
+        **VSM Fee Structure:**
+
+        ✅ VSM provides **100% financial support** to deserving students!
+
+        - Application Fee: ₹0
+        - Tuition: Fully Sponsored
+        - Books & Materials: Provided
+        - Exam Fees: Covered
+
+        We ensure no deserving student is left behind due to financial constraints.
+      image: https://vsmthane.org/images/fee-structure.jpg
+  utter_programs:
+    - text: VSM offers Engineering, Medical, and Commerce programs.
+  utter_mentorship:
+    - text: Each student is paired with a professional mentor.
+  utter_test_image:
+    - text: Here’s an image!
+      image: https://res.cloudinary.com/dfiyui0xg/image/upload/v1764149330/chatbot-images/byk7jg1s9hm5ey5q9jlt.jpg
+actions:
+  - action_role_based_greeting
+  - action_provide_application_link
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

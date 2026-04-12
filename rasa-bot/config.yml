@@ -1,0 +1,128 @@
+# Configuration for Rasa NLU and Core
+# https://rasa.com/docs/rasa/model-configuration/
+
+version: "3.1"
+
+# ============================================
+# RECIPE - Training approach
+# ============================================
+recipe: default.v1
+
+# ============================================
+# ASSISTANT ID
+# ============================================
+assistant_id: vsm_chatbot_assistant
+
+# ============================================
+# LANGUAGE - Set to English
+# ============================================
+language: en
+
+# ============================================
+# NLU PIPELINE
+# How the bot understands user messages
+# ============================================
+pipeline:
+  # Step 1: Tokenization - Split text into words
+  - name: WhitespaceTokenizer
+  
+  # Step 2: Featurization - Convert words to numbers
+  - name: RegexFeaturizer
+  
+  - name: LexicalSyntacticFeaturizer
+  
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+  
+  # Step 3: Intent Classification - What does user want?
+  - name: DIETClassifier
+    epochs: 100
+    constrain_similarities: true
+    model_confidence: softmax
+  
+  # Step 4: Entity Extraction - Extract important info
+  - name: EntitySynonymMapper
+  
+  # Step 5: Response Selector - Choose best response
+  - name: ResponseSelector
+    epochs: 100
+    constrain_similarities: true
+
+# ============================================
+# POLICIES
+# How the bot predicts next action
+# ============================================
+policies:
+  # Policy 1: Rule Policy - Handle rules from rules.yml
+  - name: RulePolicy
+    core_fallback_threshold: 0.4
+    core_fallback_action_name: "action_default_fallback"
+  
+  # Policy 2: Memoization - Remember exact conversations from stories
+  - name: MemoizationPolicy
+  
+  # Policy 3: TED Policy - Machine learning for dialogue
+  - name: TEDPolicy
+    max_history: 5
+    epochs: 100
+    constrain_similarities: true
+    model_confidence: softmax
+  
+  # Policy 4: Unexpected Intent - Handle out-of-scope
+  - name: UnexpecTEDIntentPolicy
+    max_history: 5
+    epochs: 50
+
+# ============================================
+# CONFIGURATION EXPLANATION
+# ============================================
+
+# WhitespaceTokenizer:
+# - Splits text by spaces
+# - "hello there" → ["hello", "there"]
+
+# RegexFeaturizer:
+# - Finds patterns in text
+# - Email, phone numbers, URLs
+
+# LexicalSyntacticFeaturizer:
+# - Understands word relationships
+# - "running" and "run" are related
+
+# CountVectorsFeaturizer:
+# - Counts word/character patterns
+# - char_wb: Looks at character n-grams
+# - min_ngram: 1, max_ngram: 4 means looks at 1-4 characters
+
+# DIETClassifier (Dual Intent Entity Transformer):
+# - Main NLU model
+# - Classifies intents
+# - Extracts entities
+# - epochs: 100 → Trains 100 times for accuracy
+
+# EntitySynonymMapper:
+# - Maps similar entities
+# - "VSM" and "Vidyadaan Sahayyak Mandal" → same thing
+
+# ResponseSelector:
+# - Chooses best response
+# - Useful for FAQs
+
+# RulePolicy:
+# - Enforces rules from rules.yml
+# - Always triggers same action
+
+# MemoizationPolicy:
+# - Remembers training stories exactly
+# - If conversation matches story, follows it
+
+# TEDPolicy (Transformer Embedding Dialogue):
+# - ML-based dialogue prediction
+# - Generalizes from stories
+# - max_history: 5 → Looks at last 5 turns
+
+# UnexpecTEDIntentPolicy:
+# - Handles unexpected user inputs
+# - Prevents bot from breaking

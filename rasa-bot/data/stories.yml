@@ -1,0 +1,10 @@
+version: '3.1'
+stories:
+  - story: happy_path_order_pizza
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: order_pizza
+      - action: utter_ask_pizza_type
+      - intent: inform_pizza_type
+      - action: utter_confirm_order

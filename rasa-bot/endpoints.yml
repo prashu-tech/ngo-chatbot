@@ -1,0 +1,22 @@
+# Configuration for Rasa Core endpoints
+# https://rasa.com/docs/rasa/http-api
+
+# ============================================
+# ACTION SERVER ENDPOINT
+# For custom actions written in Python
+# ============================================
+action_endpoint:
+  url: "http://localhost:5055/webhook"
+
+# ============================================
+# TRACKER STORE
+# Use InMemory for development/testing
+# ============================================
+tracker_store:
+  type: InMemory
+
+# ============================================
+# NOTE: MongoDB is configured in Node.js backend
+# Rasa will use InMemory, Node.js saves to MongoDB
+# This keeps systems separate and avoids permission issues
+# ============================================

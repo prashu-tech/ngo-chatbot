@@ -1,0 +1,10 @@
+version: '3.1'
+nlu:
+  - intent: greet_user
+    examples: |-
+      |
+          - hello
+          - hi there
+          - hey bot
+          - good morning
+          - hi!
