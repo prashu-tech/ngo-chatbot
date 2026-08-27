@@ -10,6 +10,7 @@ import TeamStats from "@/components/team/TeamStats";
 import AdminCard from "@/components/team/AdminCard";
 import AdminModal from "@/components/team/AdminModal";
 import EmptyTeamState from "@/components/team/EmptyTeamState";
+import { showSuccess, showError, showInfo } from "@/lib/notifications";
 
 const Page = () => {
   const router = useRouter();
@@ -27,6 +28,9 @@ const Page = () => {
   useEffect(() => {
     if (!authLoading) {
       if (!user) {
+        showError(
+          "You must be logged in to manage team. Redirecting to login...",
+        );
         router.push("/login");
       } else {
         // Super admin has full access
@@ -39,7 +43,7 @@ const Page = () => {
         }
         // No permission - redirect
         else {
-          alert("You do not have permission to access this page");
+          showError(null, "You do not have permission to access this page");
           router.push("/dashboard");
         }
       }
@@ -62,7 +66,7 @@ const Page = () => {
       };
       setStats(stats);
     } catch (error) {
-      console.error("Failed to fetch team data:", error);
+      showError(error, "Failed to load team data");
       setAdmins([]);
       setStats({});
     } finally {
@@ -98,11 +102,11 @@ const Page = () => {
           role: formData.role,
         });
 
-        alert("Admin updated successfully!");
+        showSuccess("Admin updated successfully! ✅");
       } else {
         // Create new admin
         await api.post("/admin/admins", formData);
-        alert("Admin created successfully!");
+        showSuccess("Admin created successfully! ✅");
       }
 
       setIsModalOpen(false);
@@ -110,10 +114,7 @@ const Page = () => {
       fetchTeamData();
     } catch (error) {
       console.error("Failed to save admin:", error);
-      alert(
-        error.response?.data?.message ||
-          "Failed to save admin. Please try again."
-      );
+      showError(error, "Failed to save admin. Please try again.");
     }
   };
 
@@ -124,11 +125,11 @@ const Page = () => {
 
     try {
       await api.patch(`/admin/admins/${admin._id}/deactivate`);
-      alert("Admin deactivated successfully");
+      showSuccess("Admin deactivated successfully ✅");
       fetchTeamData();
     } catch (error) {
       console.error("Failed to deactivate admin:", error);
-      alert(error.response?.data?.message || "Failed to deactivate admin.");
+      showError(error, "Failed to deactivate admin.");
     }
   };
 

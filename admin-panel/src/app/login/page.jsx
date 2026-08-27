@@ -1,21 +1,22 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from '@/contexts/AuthContext';
-import api from '@/lib/api';
-import { saveAuthData } from '@/lib/auth';
-import LoginBranding from '@/components/login/LoginBranding';
-import LoginHeader from '@/components/login/LoginHeader';
-import LoginForm from '@/components/login/LoginForm';
-import LoginFooter from '@/components/login/LoginFooter';
+import { useAuth } from "@/contexts/AuthContext";
+import api from "@/lib/api";
+import { saveAuthData } from "@/lib/auth";
+import LoginBranding from "@/components/login/LoginBranding";
+import LoginHeader from "@/components/login/LoginHeader";
+import LoginForm from "@/components/login/LoginForm";
+import LoginFooter from "@/components/login/LoginFooter";
+import { showSuccess, showError } from "@/lib/notifications";
 
 const Page = () => {
   const router = useRouter();
   const { login } = useAuth();
-  
+
   const [mounted, setMounted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   // Fix hydration mismatch
   useEffect(() => {
@@ -23,28 +24,38 @@ const Page = () => {
   }, []);
 
   const handleSubmit = async (formData) => {
-    setError('');
+    setError("");
     setLoading(true);
-    
+
     try {
-      const response = await api.post('/admin/auth/login', formData);
-      
+      const response = await api.post("/admin/auth/login", formData);
+
       const { token, admin } = response.data.data;
-      
+
       saveAuthData(token, admin);
 
       login(token, admin);
-      
-      router.push('/dashboard');
-      
+
+      // Toast success message
+      showSuccess("Login successful. Redirecting to dashboard...");
+
+      router.push("/dashboard");
     } catch (err) {
-      console.error('Login error:', err);
+      console.error("Login error:", err);
+
+      // More specific inline error for the form
       if (err.response?.status === 401) {
-        setError('Invalid email or password');
+        const msg = "Invalid email or password.";
+        setError(msg);
+        showError(msg); // or showError(err, msg)
       } else if (err.response?.status === 404) {
-        setError('Admin account not found');
+        const msg = "Admin account not found.";
+        setError(msg);
+        showError(msg);
       } else {
-        setError('Login failed. Please try again.');
+        const msg = "Login failed. Please try again.";
+        setError(msg);
+        showError(err, msg);
       }
     } finally {
       setLoading(false);
@@ -78,6 +89,6 @@ const Page = () => {
       </div>
     </div>
   );
-}
+};
 
 export default Page;

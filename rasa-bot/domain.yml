@@ -1,58 +1,164 @@
 version: '3.1'
 intents:
-  - utter_about_vsm
-  - utter_fee_structure
-  - utter_programs
-  - utter_mentorship
-  - utter_test_image
-slots:
-  user_role:
-    type: text
-    influence_conversation: true
-    mappings:
-      - type: from_text
-  user_name:
-    type: text
-    influence_conversation: false
-    mappings:
-      - type: from_text
-  student_district:
-    type: text
-    influence_conversation: false
-    mappings:
-      - type: from_text
+  - affirm
+  - ask_about_vsm
+  - ask_admission_process
+  - ask_become_mentor
+  - ask_contact
+  - ask_donation_process
+  - ask_eligibility
+  - ask_financial_support
+  - ask_mentor_role
+  - ask_programs
+  - ask_required_documents
+  - ask_tax_benefit
+  - deny
+  - goodbye
+  - greet
+  - nlu_fallback
+  - out_of_scope
 responses:
-  utter_about_vsm:
+  utter_greet:
+    - text: Hello! Welcome to VSM chatbot. How can I help you today?
+  utter_goodbye:
+    - text: Hello! Welcome to VSM chatbot. How can I help you today?
+  utter_ask_about_vsm:
     - text: |-
-        **About VSM Thane (Updated):**
+        Vidyadaan Sahayyak Mandal (VSM) is a registered charitable trust based in Thane,
+                working in the field of education for social welfare. We support deserving but
+                less privileged students from Maharashtra and beyond to complete their education
+                and become self reliant and socially sensitive citizens.
 
-        Founded in 2008, VSM Thane has helped over 1000+ students from Maharashtra pursue higher education.
-
-        Our unique mentor-student model has a 95% success rate!
-      image: https://vsmthane.org/images/about-vsm-new.jpg
-  utter_fee_structure:
+                VSM vision is Empowered Students, Empowered Nation. Through financial support,
+                guidance, and a unique mentor student model, we help students choose and complete
+                suitable academic programs while building their overall personality and sense of
+                social responsibility.
+  utter_ask_admission_process:
     - text: |-
-        **VSM Fee Structure:**
+        VSM admission process is a fair and structured multi step procedure.
 
-        ✅ VSM provides **100% financial support** to deserving students!
+                It usually starts around June and continues till November for different streams.
+                Applications come from social workers, existing students, alumni, NGOs, professors
+                and VSM branches.
 
-        - Application Fee: ₹0
-        - Tuition: Fully Sponsored
-        - Books & Materials: Provided
-        - Exam Fees: Covered
+                After receiving an application, the Admission Committee and Career Guidance team
+                conduct several rounds: collection and review of financial documents, academic
+                assessment by subject experts, personality and goal oriented conversations, and
+                final interviews with the student and family. This helps us understand the student
+                academic potential, family situation, motivation, and suitability for support at VSM.
 
-        We ensure no deserving student is left behind due to financial constraints.
-      image: https://vsmthane.org/images/fee-structure.jpg
-  utter_programs:
-    - text: VSM offers Engineering, Medical, and Commerce programs.
-  utter_mentorship:
-    - text: Each student is paired with a professional mentor.
-  utter_test_image:
-    - text: Here’s an image!
-      image: https://res.cloudinary.com/dfiyui0xg/image/upload/v1764149330/chatbot-images/byk7jg1s9hm5ey5q9jlt.jpg
-actions:
-  - action_role_based_greeting
-  - action_provide_application_link
-session_config:
-  session_expiration_time: 60
-  carry_over_slots_to_new_session: true
+                Only students who meet VSM selection criteria and demonstrate genuine need and
+                commitment to education are admitted. Once selected, they are oriented about VSM
+                and assigned a mentor for ongoing guidance and monitoring during their academic journey.
+  utter_ask_eligibility:
+    - text: |-
+        VSM primarily supports students from economically weaker or less privileged
+                backgrounds who are sincere and motivated to pursue higher education. Eligibility
+                is based on multiple factors: the family financial situation, the student
+                academic record, seriousness about the chosen career, and alignment with VSM objectives.
+
+                During the admission process, our team reviews income and financial documents,
+                academic performance, personal and family background, and the student goals and attitude.
+                Only genuine, deserving candidates who fit our criteria and show commitment to completing
+                their education are selected for support.
+  utter_ask_financial_support:
+    - text: |-
+        Yes. VSM provides financial support mainly towards education expenses for deserving
+                students. A large part of donated funds is used directly for students academic costs
+                such as fees and essential educational needs, with less than about 5% spent on
+                administration/operations.
+
+                Along with financial help, VSM also offers non financial support through mentoring,
+                career guidance, counseling and personality development activities, so that students
+                can successfully complete their courses and become self reliant.
+  utter_ask_contact:
+    - text: |-
+        You can contact VSM at:
+
+                • Address: Block No. 2, 1st Staircase, 1st Floor,
+                  S.T. Stand Building, Khopat, Thane (W)  400 601, Maharashtra.
+                • Phone: +91 99874 37446
+                • Email: info@vsmthane.org / connect@vsmthane.org
+
+                For admission related queries, you can also follow the instructions and contact
+                details mentioned in the admissions section of our website.
+  utter_ask_donation_process:
+    - text: |-
+        VSM is a registered charitable trust working in the field of education. You can
+                support us by making a donation, which is primarily used for students education
+                expenses. Less than 5% of funds are spent on admin/operations.
+
+                For online bank transfer, you can donate to:
+                • Beneficiary Name: Vidyadaan Sahayyak Mandal
+                • Bank: HDFC Bank, Makhamali Talao Branch, Thane
+                • Account Number: 50100350180084
+                • IFSC: HDFC0003959
+
+                All donations are eligible for tax exemption under Section 80G of the Income Tax Act.
+                For latest details, please refer to the Donate page on our website or contact VSM directly.
+  utter_ask_tax_benefit:
+    - text: |-
+        Yes, donations to Vidyadaan Sahayyak Mandal are eligible for tax exemption under
+                Section 80G of the Income Tax Act. VSM is a registered charitable trust and provides
+                proper donation receipts for this purpose.
+
+                Our 80G Registration Number is AABTV3881FF2021101. For detailed and latest information
+                on tax benefits, please refer to the Donate section of our website or contact VSM via
+                phone or email.
+  utter_ask_mentor_role:
+    - text: |-
+        At VSM, each student is assigned a mentor (also called KP) who guides them throughout
+                their academic journey. Mentors help students with career choices, academic planning,
+                time management and overall personality development.
+
+                The mentor student model is central to VSM. Mentors regularly interact with students,
+                track their progress, encourage social awareness, and motivate them to become
+                self reliant and responsible citizens.
+  utter_ask_become_mentor:
+    - text: |-
+        If you are interested in becoming a mentor (KP) with VSM, you can reach out to us
+                through the contact details on our website. VSM looks for committed individuals who
+                are willing to guide and support students over the long term.
+
+                Typically, interested mentors share their background and areas of expertise, and VSM
+                allocates students accordingly. For the exact mentor onboarding process and current
+                requirements, please contact VSM by phone or email or use the contact form on the website.
+  utter_ask_programs:
+    - text: |-
+        VSM runs initiatives focused on educational support for deserving students. This
+                includes financial assistance for fees and essential academic expenses, mentoring and
+                guidance, career counseling, personality development sessions, and exposure to social
+                and community work.
+
+                Our programs cover various streams of higher education and aim to ensure that motivated
+                students from less privileged backgrounds can complete their chosen courses and become
+                self sufficient.
+  utter_out_of_scope:
+    - text: |-
+        I am designed to answer questions related to Vidyadaan Sahayyak Mandal (VSM),
+                such as admissions, student support, mentoring, and donations. For other topics,
+                please refer to relevant websites or services.
+  utter_affirm:
+    - text: |-
+        Hello! Welcome to the VSM (Vidyadaan Sahayyak Mandal) chatbot.
+              We support deserving, less-privileged students in pursuing their education.
+              How can I help you today?
+  utter_deny:
+    - text: |-
+        Thank you for reaching out to VSM. If you have any more questions about
+              admissions, support, donations, or mentoring, feel free to message us again.
+              Goodbye and have a great day!
+  utter_ask_required_documents:
+    - text: |-
+        The documents required for VSM admission typically include:
+                • Recent academic mark sheets (for example, 10th and 12th or latest semester).
+                • Proof of admission or allotment letter from the college or institute.
+                • Identity proof such as Aadhaar card.
+                • Passport size photographs.
+                • Income and financial documents of the family to establish need.
+                • Any relevant certificates (such as caste certificate, disability certificate, etc.), if applicable.
+
+                The exact list of documents may differ depending on the course and academic year.
+                Please refer to the latest admission form and instructions on the VSM website or
+                contact the VSM admission team for the current requirements.
+actions: []

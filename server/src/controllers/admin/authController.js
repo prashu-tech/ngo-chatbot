@@ -116,28 +116,45 @@ export const login = async (req, res) => {
 
 export const getProfile = async (req, res) => {
   try {
-    // ✅ FIXED: Removed duplicate 'role', fixed field names
+    const email = req.admin.email || "";
+
+    let name, firstName, lastName;
+
+    if (req.admin.name && req.admin.name.trim()) {
+      name = req.admin.name.trim();
+      firstName = req.admin.firstName || name.split(" ")[0] || "";
+      lastName = req.admin.lastName || name.split(" ").slice(1).join(" ") || "";
+    } else if (req.admin.firstName || req.admin.lastName) {
+      firstName = req.admin.firstName || "";
+      lastName = req.admin.lastName || "";
+      name = `${firstName} ${lastName}`.trim() || (email ? email.split("@")[0] : "Admin User");
+    } else {
+      name = email ? email.split("@")[0] : "Admin User";
+      firstName = name;
+      lastName = "";
+    }
+
     res.json({
       success: true,
       data: {
         id: req.admin._id,
-        name: req.admin.name,
-        firstName: req.admin.firstName || req.admin.name.split(" ")[0], // ✅ Added
-        lastName:
-          req.admin.lastName || req.admin.name.split(" ").slice(1).join(" "), // ✅ Added
+        name,
+        firstName,
+        lastName,
         email: req.admin.email,
         role: req.admin.role,
-        permissions: req.admin.permissions, // ✅ FIXED: was 'permission'
-        isActive: req.admin.isActive, // ✅ Added
+        permissions: req.admin.permissions,
+        isActive: req.admin.isActive,
         lastLogin: req.admin.lastLogin,
-        createdAt: req.admin.createdAt, // ✅ FIXED: was 'createAt'
+        createdAt: req.admin.createdAt,
       },
     });
   } catch (error) {
     console.error("Get profile error:", error);
     res.status(500).json({
       success: false,
-      message: "Failed to fetch profile", // ✅ Fixed typo
+      message: "Failed to fetch profile",
+      error: process.env.NODE_ENV === "development" ? error.message : undefined,
     });
   }
 };

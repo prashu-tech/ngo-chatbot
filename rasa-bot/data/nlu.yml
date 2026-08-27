@@ -1,10 +1,216 @@
-version: '3.1'
+version: "3.1"
+
 nlu:
-  - intent: greet_user
-    examples: |-
-      |
-          - hello
-          - hi there
-          - hey bot
-          - good morning
-          - hi!
+- intent: ask_about_vsm
+  examples: |
+    - what is vsm
+    - tell me about vsm
+    - what does vsm do
+    - what is vidyadhan sahayak mandal
+    - who are you
+    - what is this organization
+    - tell me about this foundation
+    - what does your organization do
+    - give me information about vsm
+    - vsm kya hai
+
+- intent: ask_admission_process
+  examples: |
+    - what is the admission process
+    - how can I get admission
+    - how do I apply
+    - tell me the admission steps
+    - what should I do for admission
+    - how to take admission
+    - admission process kya hai
+    - how to join
+    - explain admission procedure
+    - guide me for admission
+
+- intent: ask_required_documents
+  examples: |
+    - what documents are required
+    - which documents do I need
+    - tell me required documents
+    - what papers should I submit
+    - document list please
+    - which certificates needed
+    - what to upload
+    - admission documents
+    - what documents for admission
+    - kounse documents chahiye
+
+- intent: ask_eligibility
+  examples: |
+    - what is eligibility
+    - am I eligible
+    - who can apply
+    - eligibility criteria
+    - can I apply
+    - who is eligible
+    - eligibility rules
+    - qualification requirements
+    - can students from any background apply
+    - kya main eligible hu
+
+- intent: ask_financial_support
+  examples: |
+    - do you provide financial support
+    - is scholarship available
+    - can I get financial help
+    - what support students get
+    - is there fee support
+    - do you help with expenses
+    - scholarship available hai
+    - financial assistance
+    - can needy students get help
+    - fee concession hai kya
+
+- intent: ask_contact
+  examples: |
+    - how can I contact you
+    - contact details
+    - phone number kya hai
+    - email address
+    - how to reach vsm
+    - where to contact
+    - contact information
+    - team contact
+    - office address
+    - helpline number
+
+- intent: ask_donation_process
+  examples: |
+    - how can I donate
+    - donation process
+    - how to make donation
+    - where can I donate
+    - donate kaise karu
+    - donation procedure
+    - how to contribute
+    - support financially
+    - donation details
+    - bank details for donation
+
+- intent: ask_tax_benefit
+  examples: |
+    - tax benefit milta hai
+    - 80g receipt dete ho
+    - tax exemption hai
+    - donation tax deductible
+    - tax saving on donation
+    - 80g certificate
+    - tax benefit available
+    - receipt milta hai
+    - tax deduction claim kar sakta hu
+    - donation tax exempt hai kya
+
+- intent: ask_mentor_role
+  examples: |
+    - what does mentor do
+    - mentor role kya hai
+    - kp role explain
+    - mentor responsibilities
+    - what knowledge partner does
+    - mentor kaam kya karta hai
+    - mentor duties
+    - mentor helps how
+    - kp ka matlab
+    - mentor ka role samjhao
+
+- intent: ask_become_mentor
+  examples: |
+    - how to become mentor
+    - mentor join kaise karu
+    - want to be mentor
+    - mentor registration
+    - kp banne ka process
+    - mentor apply kaise
+    - join as mentor
+    - mentor onboarding
+    - volunteer mentor
+    - knowledge partner join
+
+- intent: ask_programs
+  examples: |
+    - what programs you offer
+    - your programs bataye
+    - available programs
+    - what initiatives you run
+    - services you provide
+    - program details
+    - educational programs
+    - vsm programs
+    - student support programs
+    - kya programs chalate ho
+
+- intent: out_of_scope
+  examples: |
+    - weather today
+    - tell joke
+    - match result
+    - book cab
+    - play song
+    - stock market
+    - movie news
+    - prime minister
+    - youtube open
+    - cricket score
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - okay
+    - sure
+    - correct
+    - yes please
+    - definitely
+    - of course
+    - right
+    - thik hai
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not now
+    - no thanks
+    - dont want
+    - not interested
+    - nahi chahiye
+    - no need
+    - not really
+    - cancel kar do
+
+- intent: nlu_fallback
+  examples: |
+    - I didn’t understand that
+    - Can you repeat?
+    - I’m not sure what to say
+    - What do I do now?
+    - I don’t get it
+    - This is confusing
+    - Can you explain again?
+    - I need help understanding
+    - What does this mean?
+    - I’m lost
+
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - talk to you later
+    - bye bye
+    - see you later
+    - thanks bye
+    - okay bye
+    - catch you later
+    - take care

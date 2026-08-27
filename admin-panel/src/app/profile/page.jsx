@@ -10,6 +10,7 @@ import ProfileCard from "@/components/profile/ProfileCard";
 import PersonalInfoForm from "@/components/profile/PersonalInfoForm";
 import ChangePasswordForm from "@/components/profile/ChangePasswordForm";
 import PermissionsCard from "@/components/profile/PermissionsCard";
+import { showSuccess, showError } from "@/lib/notifications";
 
 const Page = () => {
   const router = useRouter();
@@ -20,6 +21,9 @@ const Page = () => {
 
   useEffect(() => {
     if (!authLoading && !user) {
+      showError(
+        "You must be logged in to view your profile. Redirecting to login...",
+      );
       router.push("/login");
     }
   }, [user, authLoading, router]);
@@ -39,10 +43,10 @@ const Page = () => {
         updateUser(response.data.data);
       }
 
-      alert("Profile updated successfully!");
+      showSuccess("Profile updated successfully.");
     } catch (error) {
       console.error("Failed to update profile:", error);
-      alert(error.response?.data?.message || "Failed to update profile");
+      showError(error, "Failed to update profile.");
     } finally {
       setSaving(false);
     }
@@ -57,10 +61,10 @@ const Page = () => {
         newPassword: formData.newPassword,
       });
 
-      alert("Password changed successfully!");
+      showSuccess("Password changed successfully.");
     } catch (error) {
       console.error("Failed to change password:", error);
-      alert(error.response?.data?.message || "Failed to change password");
+      showError(error, "Failed to change password.");
     } finally {
       setChanging(false);
     }

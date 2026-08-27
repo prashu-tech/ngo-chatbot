@@ -1,7 +1,66 @@
 version: '3.1'
 rules:
-  - rule: faq_ask_delivery_time_v2
+  - rule: about_vsm_direct
     steps:
-      - intent: ask_delivery_time
-      - action: utter_delivery_time
-      - action: action_log_faq
+      - intent: ask_about_vsm
+      - action: utter_ask_about_vsm
+  - rule: admission_process_direct
+    steps:
+      - intent: ask_admission_process
+      - action: utter_ask_admission_process
+  - rule: eligibility_direct
+    steps:
+      - intent: ask_eligibility
+      - action: utter_ask_eligibility
+  - rule: financial_support_direct
+    steps:
+      - intent: ask_financial_support
+      - action: utter_ask_financial_support
+  - rule: contact_direct
+    steps:
+      - intent: ask_contact
+      - action: utter_ask_contact
+  - rule: donation_direct
+    steps:
+      - intent: ask_donation_process
+      - action: utter_ask_donation_process
+  - rule: tax_benefit_direct
+    steps:
+      - intent: ask_tax_benefit
+      - action: utter_ask_tax_benefit
+  - rule: mentor_role_direct
+    steps:
+      - intent: ask_mentor_role
+      - action: utter_ask_mentor_role
+  - rule: become_mentor_direct
+    steps:
+      - intent: ask_become_mentor
+      - action: utter_ask_become_mentor
+  - rule: programs_direct
+    steps:
+      - intent: ask_programs
+      - action: utter_ask_programs
+  - rule: out_of_scope_direct
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+  - rule: affirm_response
+    steps:
+      - intent: affirm
+      - action: utter_affirm
+  - rule: deny_response
+    steps:
+      - intent: deny
+      - action: utter_deny
+  - rule: conversation_start_greet
+    steps:
+      - intent: greet
+      - action: utter_greet
+  - rule: fallback_out_of_scope
+    steps:
+      - intent: nlu_fallback
+      - action: utter_out_of_scope
+  - rule: goodbye_always
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye

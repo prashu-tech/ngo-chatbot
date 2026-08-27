@@ -1,5 +1,5 @@
+import 'dotenv/config';
 import express from 'express';
-import dotenv from 'dotenv';
 import cors from 'cors';
 import helmet from 'helmet';
 import database from './config/database.js';
@@ -20,8 +20,7 @@ import adminRuleRoutes from "../src/routes/admin/rule.js";
 
 
 
-// Load environment variables FIRST
-dotenv.config();
+
 
 // Create Express application
 const app = express();
@@ -185,7 +184,7 @@ const startServer = async () => {
     await database.connect();
     
     // Then start server
-    app.listen(PORT, () => {
+    app.listen(PORT, '0.0.0.0', () => {
       console.log('\n╔════════════════════════════════════════╗');
       console.log('║   VSM Chatbot Backend Started         ║');
       console.log('╚════════════════════════════════════════╝');

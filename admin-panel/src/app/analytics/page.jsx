@@ -11,6 +11,7 @@ import PopularQuestionsCard from "@/components/analytics/PopularQuestionsCard";
 import ResponsePerformanceCard from "@/components/analytics/ResponsePerformanceCard";
 import ConversationTrendsCard from "@/components/analytics/ConversationTrendsCard";
 import UserEngagementCard from "@/components/analytics/UserEngagementCard";
+import { showSuccess, showError } from "@/lib/notifications";
 
 const Page = () => {
   const router = useRouter();
@@ -31,6 +32,9 @@ const Page = () => {
 
   useEffect(() => {
     if (!authLoading && !user) {
+      showError(
+        "You must be logged in to view analytics. Redirecting to login...",
+      );
       router.push("/login");
     } else if (user) {
       fetchAnalyticsData();
@@ -42,20 +46,20 @@ const Page = () => {
     try {
       // Fetch overview metrics
       const metricsResponse = await api.get(
-        `/admin/analytics/overview?range=${dateRange}`
+        `/admin/analytics/overview?range=${dateRange}`,
       );
       setMetrics(metricsResponse.data.data || {}); // ✅ Direct data, not nested
 
       // Fetch popular questions
       const questionsResponse = await api.get(
-        `/admin/analytics/popular-questions?range=${dateRange}&limit=10`
+        `/admin/analytics/popular-questions?range=${dateRange}&limit=10`,
       );
       const questionsData = questionsResponse.data.data || [];
       setPopularQuestions(Array.isArray(questionsData) ? questionsData : []);
 
       // Fetch response performance
       const performanceResponse = await api.get(
-        `/admin/analytics/performance?range=${dateRange}`
+        `/admin/analytics/performance?range=${dateRange}`,
       );
 
       // ✅ CHANGED: Backend returns { data: { performance: [...] } }
@@ -76,18 +80,22 @@ const Page = () => {
 
       // Fetch conversation trends
       const trendsResponse = await api.get(
-        `/admin/analytics/trends?range=${dateRange}`
+        `/admin/analytics/trends?range=${dateRange}`,
       );
       const trendsData = trendsResponse.data.data || [];
       setTrends(Array.isArray(trendsData) ? trendsData : []);
 
       // Fetch user engagement
       const engagementResponse = await api.get(
-        `/admin/analytics/engagement?range=${dateRange}`
+        `/admin/analytics/engagement?range=${dateRange}`,
       );
       setEngagement(engagementResponse.data.data || {});
+
+      // Success toast (optional: only first load, or on dateRange change)
+      showSuccess("Analytics data loaded successfully.");
     } catch (error) {
       console.error("Failed to fetch analytics data:", error);
+      showError(error, "Failed to load analytics data.");
     } finally {
       setLoading(false);
     }

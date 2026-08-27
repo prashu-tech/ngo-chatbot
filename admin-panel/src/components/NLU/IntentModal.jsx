@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { X, Plus, Trash2, Save } from 'lucide-react';
-import api from '@/lib/api';
+import { useState } from "react";
+import { X, Plus, Trash2, Save } from "lucide-react";
+import api from "@/lib/api";
 
 const IntentModal = ({ intent, onClose, onSuccess }) => {
   const [formData, setFormData] = useState({
-    intentName: intent?.intentName || '',
-    description: intent?.description || '',
-    examples: intent?.examples?.length > 0 ? intent.examples : [''],
+    intentName: intent?.intentName || "",
+    description: intent?.description || "",
+    examples: intent?.examples?.length > 0 ? intent.examples : [""],
   });
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState({});
@@ -14,13 +14,13 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
   const handleAddExample = () => {
     setFormData({
       ...formData,
-      examples: [...formData.examples, ''],
+      examples: [...formData.examples, ""],
     });
   };
 
   const handleRemoveExample = (index) => {
     if (formData.examples.length === 1) {
-      alert('At least one example is required');
+      alert("At least one example is required");
       return;
     }
     setFormData({
@@ -39,12 +39,15 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
     const newErrors = {};
 
     if (!formData.intentName.trim()) {
-      newErrors.intentName = 'Intent name is required';
+      newErrors.intentName = "Intent name is required";
+    } else if (!/^[a-z0-9_]+$/.test(formData.intentName.trim().toLowerCase())) {
+      newErrors.intentName =
+        "Use only lowercase letters, numbers, and underscores";
     }
 
-    const validExamples = formData.examples.filter(ex => ex.trim() !== '');
+    const validExamples = formData.examples.filter((ex) => ex.trim() !== "");
     if (validExamples.length === 0) {
-      newErrors.examples = 'At least one training example is required';
+      newErrors.examples = "At least one training example is required";
     }
 
     setErrors(newErrors);
@@ -64,23 +67,26 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
       // Filter out empty examples
       const cleanedData = {
         ...formData,
-        examples: formData.examples.filter(ex => ex.trim() !== ''),
+        intentName: formData.intentName.trim().toLowerCase(),
+        examples: [
+          ...new Set(formData.examples.map((ex) => ex.trim()).filter(Boolean)),
+        ],
       };
 
       if (intent) {
         // Update existing
         await api.put(`/admin/nlu/intents/${intent._id}`, cleanedData);
-        alert('Intent updated successfully! 🎉');
+        alert("Intent updated successfully! 🎉");
       } else {
         // Create new
-        await api.post('/admin/nlu/intents', cleanedData);
-        alert('Intent created successfully! 🎉');
+        await api.post("/admin/nlu/intents", cleanedData);
+        alert("Intent created successfully! 🎉");
       }
 
       onSuccess();
     } catch (error) {
-      console.error('Failed to save intent:', error);
-      alert(error.response?.data?.message || 'Failed to save intent');
+      console.error("Failed to save intent:", error);
+      alert(error.response?.data?.message || "Failed to save intent");
     } finally {
       setSaving(false);
     }
@@ -93,10 +99,12 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
         <div className="bg-gradient-to-r from-purple-600 to-purple-700 px-6 py-5 flex justify-between items-center">
           <div>
             <h2 className="text-2xl font-bold text-white">
-              {intent ? 'Edit Intent' : 'Create New Intent'}
+              {intent ? "Edit Intent" : "Create New Intent"}
             </h2>
             <p className="text-purple-100 text-sm mt-1">
-              {intent ? 'Update your training intent' : 'Add a new training intent for your chatbot'}
+              {intent
+                ? "Update your training intent"
+                : "Add a new training intent for your chatbot"}
             </p>
           </div>
           <button
@@ -118,9 +126,11 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
               type="text"
               required
               value={formData.intentName}
-              onChange={(e) => setFormData({ ...formData, intentName: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, intentName: e.target.value })
+              }
               className={`w-full border ${
-                errors.intentName ? 'border-red-500' : 'border-gray-300'
+                errors.intentName ? "border-red-500" : "border-gray-300"
               } rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-purple-500`}
               placeholder="e.g., greet, ask_admission_fees, inquire_courses"
             />
@@ -139,7 +149,9 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
             </label>
             <textarea
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
               className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
               rows="3"
               placeholder="Brief description of what this intent handles..."
@@ -152,7 +164,8 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
               Training Examples *
             </label>
             <p className="text-gray-500 text-sm mb-4">
-              Add various ways users might express this intent. More examples = better accuracy!
+              Add various ways users might express this intent. More examples =
+              better accuracy!
             </p>
 
             <div className="space-y-3">
@@ -174,8 +187,8 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
                     disabled={formData.examples.length === 1}
                     className={`px-3 py-2 rounded-lg transition-colors ${
                       formData.examples.length === 1
-                        ? 'text-gray-300 cursor-not-allowed'
-                        : 'text-red-600 hover:bg-red-50'
+                        ? "text-gray-300 cursor-not-allowed"
+                        : "text-red-600 hover:bg-red-50"
                     }`}
                   >
                     <Trash2 size={20} />
@@ -200,7 +213,9 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
 
           {/* Tips */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <p className="text-sm font-semibold text-blue-900 mb-2">💡 Training Tips:</p>
+            <p className="text-sm font-semibold text-blue-900 mb-2">
+              💡 Training Tips:
+            </p>
             <ul className="text-sm text-blue-800 space-y-1 list-disc list-inside">
               <li>Add at least 5-10 diverse examples for better accuracy</li>
               <li>Include variations in phrasing and word choice</li>
@@ -232,7 +247,7 @@ const IntentModal = ({ intent, onClose, onSuccess }) => {
             ) : (
               <>
                 <Save size={18} />
-                {intent ? 'Update Intent' : 'Create Intent'}
+                {intent ? "Update Intent" : "Create Intent"}
               </>
             )}
           </button>

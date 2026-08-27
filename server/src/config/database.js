@@ -1,4 +1,5 @@
 // src/config/database.js
+import 'dotenv/config';
 import mongoose from 'mongoose';
 import { DB_NAME, DB_MIN_POOL_SIZE, DB_MAX_POOL_SIZE, IS_PRODUCTION } from '../constants/index.js';
 

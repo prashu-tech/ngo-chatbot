@@ -22,8 +22,8 @@ const Sidebar = () => {
       permission: "canManageResponses",
     },
     {
-      name: "Training",
-      href: "/training",
+      name: "NLU",
+      href: "/NLU",
       icon: "🔄",
       permission: "canTrainBot",
     },
@@ -31,6 +31,18 @@ const Sidebar = () => {
       name: "Stories",
       href: "/stories",
       icon: "📖",
+      permission: "canTrainBot",
+    },
+    {
+      name: "Rule Management",
+      href: "/rules",
+      icon: "📏",
+      permission: "canTrainBot",
+    },
+    {
+      name: "Training",
+      href: "/training",
+      icon: "🤖",
       permission: "canTrainBot",
     },
     {
@@ -113,10 +125,9 @@ const Sidebar = () => {
       </nav>
 
       {/* Footer */}
-      <div className="absolute bottom-0 w-64 p-4 border-t border-gray-800">
-        <p className="text-xs text-gray-500 text-center">© 2025 VSM Thane</p>
-      </div>
+        <p className="text-xs text-gray-500 text-center">© 2026 VSM Thane</p>
     </div>
+
   );
 };
 

@@ -1,6 +1,5 @@
 import express from "express";
 import {
-  syncResponsesToDomain,
   startTraining,
   getTrainingStatus,
   getTrainingHistory,
@@ -10,7 +9,8 @@ import {
   syncNluToFile,
   syncAllTrainingData,
   syncStoriesToFile,
-  syncRulesToFile
+  syncRulesToFile,
+  syncDomainToFile
 
 } from "../../controllers/admin/trainingController.js";
 import {
@@ -29,12 +29,7 @@ router.use(authenticateAdmin);
  */
 router.get("/validate", validateRasaInstallation);
 
-/**
- * @route   POST /api/admin/training/sync
- * @desc    Sync DB responses to domain.yml
- * @access  Requires canTrainBot permission
- */
-router.post("/sync", checkPermission("canTrainBot"), syncResponsesToDomain);
+
 
 /**
  * @route   POST /api/admin/training/start
@@ -67,6 +62,9 @@ router.get("/latest", getLatestTraining);
  * @desc    List all available trained models
  */
 router.get("/models", listModels);
+
+
+router.post("/sync-domain", checkPermission("canTrainBot"), syncDomainToFile)
 
 
 /**

@@ -8,14 +8,17 @@ const Page = () => {
   const { user, loading } = useAuth();
 
   useEffect(() => {
-    if (!loading) {
-      if (user) {
-        router.push('/dashboard');
-      } else {
+
+    if (loading) return;
+
+    if (!user) {
+
         router.push('/login');
-      }
+ 
+    } else {
+        router.push('/dashboard')
     }
-  }, [user, loading, router]);
+  }, [user, loading, router]);  
 
   return (
     <div className="min-h-screen flex items-center justify-center">

@@ -1,11 +1,10 @@
-'use client';
+"use client";
 
-import { useChat } from '@/hooks';
-import { ChatHeader, ChatMessage, ChatInput } from '.';
-import { TypingIndicator } from '../Loader/TypingIndicator'; 
-import { ROLE_QUESTIONS, ROLE_INFO } from '@/config/questions';
-import { AnimatedBot } from './AnimatedBot';  // ← ADD THIS IMPORT
-import { useState } from 'react';
+import { useChat } from "@/hooks";
+import { ChatHeader, ChatMessage, ChatInput } from ".";
+import { TypingIndicator } from "../Loader/TypingIndicator";
+import { ROLE_QUESTIONS, ROLE_INFO } from "@/config/questions";
+import { useState } from "react";
 
 export const ChatBot = ({ initialRole = null, onClose }) => {
   const {
@@ -16,7 +15,7 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
     userRole,
     setUserRole,
     sendMessage,
-    messagesEndRef
+    messagesEndRef,
   } = useChat(initialRole);
 
   const [showRoleSelection, setShowRoleSelection] = useState(!initialRole);
@@ -32,9 +31,11 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
     setInputMessage(question.query);
     setShowQuestions(false);
     setTimeout(() => {
-      const form = document.getElementById('chat-form');
+      const form = document.getElementById("chat-form");
       if (form) {
-        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        form.dispatchEvent(
+          new Event("submit", { bubbles: true, cancelable: true }),
+        );
       }
     }, 100);
   };
@@ -50,8 +51,8 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
       </div>
 
       {/* HEADER WITH CLOSE BUTTON */}
-      <ChatHeader 
-        userRole={userRole} 
+      <ChatHeader
+        userRole={userRole}
         onRoleChange={(newRole) => {
           setUserRole(newRole);
           setShowQuestions(true);
@@ -62,20 +63,16 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
 
       {/* MESSAGES CONTAINER */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 scrollbar-thin scrollbar-thumb-purple-500/30 scrollbar-track-transparent relative z-10">
-        
         {/* ROLE SELECTION SCREEN WITH ANIMATED BOT */}
         {showRoleSelection && (
           <div className="text-center py-6 px-4 animate-fadeIn">
-            {/* ANIMATED 3D BOT */}
-            <AnimatedBot />
-            
             <h3 className="text-2xl font-bold mb-2 bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent animate-pulse">
               Welcome to VSM Thane!
             </h3>
             <p className="text-gray-400 text-sm mb-6">
               I'm here to help you 24/7. Please select your role to get started:
             </p>
-            
+
             {/* ROLE SELECTION BUTTONS */}
             <div className="grid grid-cols-1 gap-3 max-w-sm mx-auto">
               {Object.entries(ROLE_INFO).map(([role, info]) => (
@@ -88,7 +85,9 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
                     <span className="text-3xl">{info.emoji}</span>
                     <div>
                       <h4 className="font-bold text-white">{info.title}</h4>
-                      <p className="text-xs text-white/80">{info.description}</p>
+                      <p className="text-xs text-white/80">
+                        {info.description}
+                      </p>
                     </div>
                   </div>
                 </button>
@@ -102,11 +101,14 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
           <div className="space-y-3 animate-fadeIn">
             <div className="text-center mb-4">
               <h4 className="text-lg font-semibold text-white mb-2">
-                {ROLE_INFO[userRole]?.emoji} {ROLE_INFO[userRole]?.title} Questions
+                {ROLE_INFO[userRole]?.emoji} {ROLE_INFO[userRole]?.title}{" "}
+                Questions
               </h4>
-              <p className="text-sm text-gray-400">Select a question to get your answer:</p>
+              <p className="text-sm text-gray-400">
+                Select a question to get your answer:
+              </p>
             </div>
-            
+
             {currentQuestions.map((question) => (
               <button
                 key={question.id}
@@ -116,12 +118,22 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
                 {question.text}
               </button>
             ))}
-            
+
             <button
               onClick={() => setShowQuestions(false)}
               className="w-full mt-4 p-3 bg-gray-800 hover:bg-gray-700 border border-gray-600 rounded-xl text-sm transition-all"
             >
               ✍️ Or type your own question
+            </button>
+            <button
+              onClick={() => {
+                setUserRole(null);
+                setShowQuestions(false);
+                setShowRoleSelection(true);
+              }}
+              className="w-full mt-2 p-3 bg-gray-800 hover:bg-gray-700 border border-gray-600 rounded-xl text-sm transition-all"
+            >
+              ⬅️ Back to Role Selection
             </button>
           </div>
         )}
@@ -133,7 +145,7 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
               <ChatMessage key={msg.id} message={msg} />
             ))}
             {isLoading && <TypingIndicator />}
-            
+
             {messages.length > 1 && (
               <button
                 onClick={() => setShowQuestions(true)}
@@ -144,7 +156,7 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
             )}
           </div>
         )}
-        
+
         <div ref={messagesEndRef} />
       </div>
 
@@ -162,7 +174,10 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
       {/* Powered by badge */}
       <div className="px-4 py-2 text-center border-t border-gray-800 relative z-10">
         <p className="text-xs text-gray-600">
-          Powered by <span className="font-semibold bg-gradient-to-r from-purple-400 to-orange-400 bg-clip-text text-transparent">VSM AI</span>
+          Powered by{" "}
+          <span className="font-semibold bg-gradient-to-r from-purple-400 to-orange-400 bg-clip-text text-transparent">
+            VSM AI
+          </span>
         </p>
       </div>
     </div>

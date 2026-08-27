@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
 import api from "@/lib/api";
+import { showSuccess, showError, showInfo } from "@/lib/notifications";
 
 // Import layout components
 import Sidebar from "@/components/Sidebar";
@@ -33,6 +34,9 @@ const ResponsesPage = () => {
   useEffect(() => {
     if (!authLoading) {
       if (!user) {
+        showError(
+          "You must be logged in to manage responses. Redirecting to login...",
+        );
         router.push("/login");
       } else if (!user.permissions?.canManageResponses) {
         alert("You do not have permission to manage responses");
@@ -78,7 +82,7 @@ const ResponsesPage = () => {
       console.log("  - response.data.data:", response.data.data);
       console.log(
         "  - response.data.data.responses:",
-        response.data.data.responses
+        response.data.data.responses,
       );
       console.log("═══════════════════════════════════");
 
@@ -103,6 +107,9 @@ const ResponsesPage = () => {
           totalCategories: 0,
         });
         setLoading(false);
+        showError(
+          "Failed to load responses. The server returned an unexpected format.",
+        );
         return;
       }
 
@@ -131,7 +138,7 @@ const ResponsesPage = () => {
         if (!isValid) {
           console.warn(
             `⚠️ Filtering out invalid item at index ${index}:`,
-            item
+            item,
           );
         }
         return isValid;
@@ -140,7 +147,7 @@ const ResponsesPage = () => {
       console.log("✅ Valid responses:", validResponses.length);
       console.log(
         "❌ Invalid responses filtered:",
-        responsesArray.length - validResponses.length
+        responsesArray.length - validResponses.length,
       );
 
       // ✅ Set state with valid responses only
@@ -173,7 +180,7 @@ const ResponsesPage = () => {
       console.error("  - Error response:", error.response);
       console.error("  - Error data:", error.response?.data);
 
-      alert("Failed to load responses");
+      showError(error, "Failed to load responses.");
       setResponses([]);
       setStats({
         totalResponses: 0,
@@ -189,7 +196,7 @@ const ResponsesPage = () => {
   const handleDelete = async (id) => {
     if (
       !confirm(
-        "Are you sure you want to delete this response? This action cannot be undone."
+        "Are you sure you want to delete this response? This action cannot be undone.",
       )
     ) {
       return;
@@ -197,26 +204,26 @@ const ResponsesPage = () => {
 
     try {
       await api.delete(`/admin/responses/${id}`);
-      alert("Response deleted successfully! ✅");
+      showSuccess("Response deleted successfully.");
       fetchResponses();
     } catch (error) {
       console.error("Failed to delete response:", error);
-      alert(error.response?.data?.message || "Failed to delete response");
+      showError(error, "Failed to delete response.");
     }
   };
 
   const handleToggleActive = async (response) => {
     try {
       await api.patch(`/admin/responses/${response._id}/toggle`);
-      alert(
+      showSuccess(
         `Response ${
           response.isActive ? "deactivated" : "activated"
-        } successfully! ✅`
+        } successfully.`,
       );
       fetchResponses();
     } catch (error) {
       console.error("Failed to toggle response:", error);
-      alert("Failed to update response status");
+      showError(error, "Failed to update response status.");
     }
   };
 
@@ -238,6 +245,8 @@ const ResponsesPage = () => {
   const handleModalSuccess = () => {
     setShowModal(false);
     setEditingResponse(null);
+    showSuccess("Response saved successfully.");
+
     fetchResponses();
   };
 

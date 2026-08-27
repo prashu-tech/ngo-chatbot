@@ -1,6 +1,21 @@
 import BotResponse from "../../models/botResponse.model.js";
 import { validationResult } from "express-validator";
 
+function clean(value = "") {
+  return String(value || "").trim();
+}
+
+function normalizeResponseText(value = "") {
+  return String(value || "")
+    .replace(/`/g, "") // remove backticks
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
+    .join(" "); // join with single space → one line
+}
+
 /**
  * @desc    Get all bot responses
  * @route   GET /api/admin/responses
@@ -73,7 +88,7 @@ export const getResponseById = async (req, res) => {
   try {
     const response = await BotResponse.findById(req.params.id).populate(
       "lastModifiedBy",
-      "name email"
+      "name email",
     );
 
     if (!response) {
@@ -104,20 +119,64 @@ export const getResponseById = async (req, res) => {
 
 export const createResponse = async (req, res) => {
   try {
-    // validate request
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).json({
         success: false,
-        message: "Validation failed", // ✅ Fixed typo
+        message: "Validation failed",
         errors: errors.array(),
       });
     }
 
-    const { intentName, displayName, category, trainingPhrases, responses } =
-      req.body;
+    let {
+      intentName,
+      displayName,
+      category,
+      trainingPhrases,
+      responses, // ← This is the problematic field
+    } = req.body;
 
-    // ✅ Check if intent already exists
+    // ==================== CRITICAL FIX ====================
+    // Convert various possible inputs into proper array of objects
+    let formattedResponses = [];
+
+    if (typeof responses === "string" && responses.trim() !== "") {
+      formattedResponses = [{ text: normalizeResponseText(responses) }];
+    } else if (Array.isArray(responses)) {
+      formattedResponses = responses
+        .map((r) => {
+          if (typeof r === "string") {
+            return { text: normalizeResponseText(r) };
+          }
+          if (r && typeof r === "object" && r.text) {
+            return {
+              text: normalizeResponseText(r.text),
+              ...(r.image ? { image: r.image } : {}),
+              ...(r.buttons ? { buttons: r.buttons } : {}),
+            };
+          }
+          return r;
+        })
+        .filter((r) => r && (r.text || r.image));
+    } else if (responses && typeof responses === "object") {
+      formattedResponses = [
+        {
+          text: normalizeResponseText(responses.text || ""),
+          ...(responses.image ? { image: responses.image } : {}),
+          ...(responses.buttons ? { buttons: responses.buttons } : {}),
+        },
+      ];
+    }
+
+    if (formattedResponses.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "At least one response text is required",
+      });
+    }
+    // ====================================================
+
+    // Check if intent already exists
     const existing = await BotResponse.findOne({ intentName });
     if (existing) {
       return res.status(400).json({
@@ -126,30 +185,29 @@ export const createResponse = async (req, res) => {
       });
     }
 
-    // create response
     const newResponse = await BotResponse.create({
-      intentName,
-      displayName,
-      category,
-      trainingPhrases,
-      responses,
+      intentName: clean(intentName),
+      displayName: displayName || intentName,
+      category: category || "general",
+      trainingPhrases: Array.isArray(trainingPhrases) ? trainingPhrases : [],
+      responses: formattedResponses, // ← Must be array of objects
       lastModifiedBy: req.admin._id,
       isActive: true,
     });
 
-    // ✅ Populate lastModifiedBy before sending
     await newResponse.populate("lastModifiedBy", "name email");
 
     res.status(201).json({
       success: true,
       message: "Response created successfully",
-      data: { response: newResponse }, // ✅ FIXED: Changed from "responses" to "response"
+      data: { response: newResponse },
     });
   } catch (error) {
     console.error("Create response error:", error);
     res.status(500).json({
       success: false,
       message: "Failed to create response",
+      error: error.message,
     });
   }
 };
@@ -180,23 +238,52 @@ export const updateResponse = async (req, res) => {
       });
     }
 
-    // Update fields
     const {
       displayName,
       category,
       trainingPhrases,
-      responses: responseTexts,
+      responses: responseInput, // renamed for clarity
       isActive,
     } = req.body;
 
-    if (displayName) response.displayName = displayName;
-    if (category) response.category = category;
-    if (trainingPhrases) response.trainingPhrases = trainingPhrases;
-    if (responseTexts) response.responses = responseTexts;
+    // Update simple fields
+    if (displayName !== undefined) response.displayName = displayName;
+    if (category !== undefined) response.category = category;
+    if (trainingPhrases !== undefined)
+      response.trainingPhrases = trainingPhrases;
     if (isActive !== undefined) response.isActive = isActive;
 
+    // ==================== CRITICAL FIX FOR RESPONSES ====================
+    if (responseInput !== undefined) {
+      let formattedResponses = [];
+
+      if (typeof responseInput === "string" && responseInput.trim() !== "") {
+        formattedResponses = [{ text: responseInput.trim() }];
+      } else if (Array.isArray(responseInput)) {
+        formattedResponses = responseInput
+          .map((item) => {
+            if (typeof item === "string") {
+              return { text: item.trim() };
+            }
+            return item; // already object
+          })
+          .filter((item) => item && (item.text || item.image));
+      } else if (responseInput && typeof responseInput === "object") {
+        formattedResponses = [responseInput];
+      }
+
+      if (formattedResponses.length > 0) {
+        response.responses = formattedResponses;
+      }
+    }
+    // =================================================================
+
     response.lastModifiedBy = req.admin._id;
+
     await response.save();
+
+    // Populate before sending response
+    await response.populate("lastModifiedBy", "name email");
 
     res.json({
       success: true,
@@ -208,6 +295,7 @@ export const updateResponse = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Failed to update response",
+      error: error.message,
     });
   }
 };

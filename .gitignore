@@ -1,58 +1,74 @@
-# ==============================
-# NODE (admin-panel, client, server)
-# ==============================
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Build folders
-.next/
-out/
-dist/
-build/
-
-# Environment files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Logs
-logs
-*.log
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# ==============================
-# PYTHON (rasa-bot)
-# ==============================
+cat > .gitignore << 'EOF'
+# Python
+venv/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-
-# Virtual environment
-venv/
-env/
-.venv/
-
-# Rasa specific (optional large files)
-models/
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
 *.tar.gz
 
-# ==============================
-# IDE / EDITOR
-# ==============================
-.vscode/
-.idea/
+# Rasa
+rasa-bot/models/
+rasa-bot/.rasa/
+rasa-bot/__pycache__/
 
-# ==============================
-# Misc
-# ==============================
+# Rasa cache
+rasa-bot/.rasa/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.next/
+out/
+build/
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# OS files
+.DS_Store
+Thumbs.db
 *.swp
 *.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs
+logs/
+*.log
+
+# Uploads
+uploads/
+temp/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Database
+*.sqlite
+*.db
+
+# Package managers
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+EOF

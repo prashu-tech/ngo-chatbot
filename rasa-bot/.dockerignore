@@ -1,0 +1,14 @@
+venv/
+.venv/
+.git/
+.rasa/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.idea/
+tests/
+*.log
+
+models/*
+!models/20260812-200246-nuclear-camera.tar.gz
