@@ -22,3 +22,25 @@ Thumbs.db
 # models/*.tar.gz
 logs/
 .rasa/
+
+
+
+# Rasa cache
+.rasa/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment
+.env
+venv/
+env/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
