@@ -2,11 +2,14 @@ import axios from 'axios';
 import { getAuthData, clearAuthData } from './auth'; // ✅ Import auth helpers
 
 // Backend API URL - change this when deploying
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const API_URL = process.env.NEXT_URL;
+if (!API_BASE_URL) {
+  throw new Error("NEXT_URL is not configured!");
+}
 
 // Create axios instance with default config
 const api = axios.create({
-  baseURL: API_BASE_URL, 
+  baseURL: API_URL, 
   headers: {
     'Content-Type': 'application/json',
   },
@@ -49,7 +52,7 @@ api.interceptors.response.use(
       console.log('🔓 401 Error: Clearing auth'); // Debug
       
       // ✅ IMPORTANT: Don't clear auth during login attempt
-      if (!error.config?.url?.includes('/auth/auth/login')) {
+      if (!error.config?.url?.includes('/admin/auth/login')) {
         clearAuthData(); // ✅ Use helper function
         window.location.href = '/login';
       }
