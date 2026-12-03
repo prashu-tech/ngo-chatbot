@@ -2,7 +2,7 @@ import axios from 'axios';
 import { getAuthData, clearAuthData } from './auth'; // ✅ Import auth helpers
 
 // Backend API URL - change this when deploying
-const API_BASE_URL = process.env.NEXT_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.NEXT_URL;
 
 // Create axios instance with default config
 const api = axios.create({
