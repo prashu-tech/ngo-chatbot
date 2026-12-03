@@ -16,13 +16,34 @@ dotenv.config();
 const execAsync = promisify(exec);
 
 // Rasa project path (adjust based on your setup)
-const RASA_PATH = process.env.RASA_PATH;
-const DOMAIN_FILE = process.env.DOMAIN_FILE;
-const MODELS_PATH = process.env.MODELS_PATH;
+// const RASA_PATH = process.env.RASA_PATH;
+// const DOMAIN_FILE = process.env.DOMAIN_FILE;
+// const MODELS_PATH = process.env.MODELS_PATH;
 
-const NLU_FILE = path.join(RASA_PATH, "data", "nlu.yml");
-const STORIES_FILE = path.join(RASA_PATH, "data", "stories.yml");
-const RULES_FILE = path.join(RASA_PATH, "data", "rules.yml");
+// const NLU_FILE = path.join(RASA_PATH, "data", "nlu.yml");
+// const STORIES_FILE = path.join(RASA_PATH, "data", "stories.yml");
+// const RULES_FILE = path.join(RASA_PATH, "data", "rules.yml");
+
+
+// Local Rasa paths are optional.
+// Production Rasa runs as a separate service.
+const RASA_PATH = process.env.RASA_PATH || null;
+const DOMAIN_FILE = process.env.DOMAIN_FILE || null;
+const MODELS_PATH = process.env.MODELS_PATH || null;
+
+const NLU_FILE = RASA_PATH
+  ? path.join(RASA_PATH, "data", "nlu.yml")
+  : null;
+
+const STORIES_FILE = RASA_PATH
+  ? path.join(RASA_PATH, "data", "stories.yml")
+  : null;
+
+const RULES_FILE = RASA_PATH
+  ? path.join(RASA_PATH, "data", "rules.yml")
+  : null;
+
+  
 
 function clean(value = "") {
   return String(value || "").trim();
