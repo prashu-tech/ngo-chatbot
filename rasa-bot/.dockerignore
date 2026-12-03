@@ -10,5 +10,3 @@ __pycache__/
 tests/
 *.log
 
-models/*
-!models/20260812-200246-nuclear-camera.tar.gz
