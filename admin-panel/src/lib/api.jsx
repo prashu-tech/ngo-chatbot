@@ -3,7 +3,7 @@ import { getAuthData, clearAuthData } from './auth'; // ✅ Import auth helpers
 
 // Backend API URL - change this when deploying
 const API_URL = process.env.NEXT_URL;
-if (!API_BASE_URL) {
+if (!API_URL) {
   throw new Error("NEXT_URL is not configured!");
 }
 
