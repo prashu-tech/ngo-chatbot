@@ -104,30 +104,43 @@ export const ChatWidget = () => {
         </div>
       </button>
 
-      {isOpen && (
-        <button
-          onClick={() => {
-            console.log("🔴 Red close button clicked (mobile)");
-            handleClose();
-          }}
-          aria-label="Close chat"
-          className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-red-500 hover:bg-red-600 rounded-full shadow-2xl flex items-center justify-center transform hover:scale-110 transition-all duration-300"
-        >
-          <svg
-            className="w-7 h-7 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2.5}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        </button>
-      )}
+
+{isOpen && (
+  <button
+    onClick={() => {
+      console.log("🔴 Red close button clicked");
+      handleClose();
+    }}
+    aria-label="Close chat"
+    style={
+      isMobile
+        ? {
+            top: "calc(env(safe-area-inset-top, 0px) + 12px)",
+            right: "16px",
+          }
+        : {
+            bottom: "24px",
+            right: "24px",
+          }
+    }
+    className="fixed z-[60] w-12 h-12 bg-red-500 hover:bg-red-600 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110"
+  >
+    <svg
+      className="w-6 h-6 text-white"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2.5}
+        d="M6 18L18 6M6 6l12 12"
+      />
+    </svg>
+  </button>
+)}
+
     </>
   );
 };

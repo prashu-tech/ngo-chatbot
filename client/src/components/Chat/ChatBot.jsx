@@ -40,6 +40,24 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
     }, 100);
   };
 
+
+  // Combine consecutive bot messages into one message
+  const groupedMessages = messages.slice(1).reduce((acc, msg) => {
+    const lastMessage = acc[acc.length - 1];
+
+    // If the previous message is also from the bot,
+    // append the new text to the same message.
+    if (msg.sender !== "user" && lastMessage && lastMessage.sender !== "user") {
+      lastMessage.text += "\n\n" + msg.text;
+      lastMessage.timestamp = msg.timestamp;
+    } else {
+      acc.push({ ...msg });
+    }
+
+    return acc;
+  }, []);
+
+
   const currentQuestions = userRole ? ROLE_QUESTIONS[userRole] : [];
 
   return (
@@ -141,7 +159,7 @@ export const ChatBot = ({ initialRole = null, onClose }) => {
         {/* MESSAGES */}
         {!showRoleSelection && !showQuestions && (
           <div className="space-y-4">
-            {messages.slice(1).map((msg) => (
+            {groupedMessages.map((msg) => (
               <ChatMessage key={msg.id} message={msg} />
             ))}
             {isLoading && <TypingIndicator />}
